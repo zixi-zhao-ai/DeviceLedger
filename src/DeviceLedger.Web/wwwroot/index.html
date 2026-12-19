@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeviceLedger · Assignment review</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="compare.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="35" height="35" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#c0f7ce"/>
+        <path d="M8 11h19M8 18h9m-9 7h9m3-4 3 3 6-8" stroke="#124539" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      DeviceLedger
+    </div>
+    <span id="mode">Synthetic data</span>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <p class="eyebrow">Asset operations &nbsp;/&nbsp; Reconciliation</p>
+    <h1>Device assignment review</h1>
+    <p>Compare inventory against current assignment tickets. Allow one owner and one ticket per device.</p>
+  </div>
+  <div class="workspace">
+    <section class="panel inputs" aria-labelledby="inputs-title">
+      <div class="title"><h2 id="inputs-title">Source data</h2><button id="reset" class="link">Reset sample</button></div>
+      <p class="hint">Edit the CSVs below. Use fictional IDs only.</p>
+      <form id="sources">
+        <label for="inventory">Inventory <span>CSV</span></label>
+        <textarea id="inventory" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">deviceId,ownerId
+DEV-101,USR-01
+DEV-102,USR-02
+DEV-103,USR-03
+DEV-103,USR-04
+DEV-104,USR-05
+DEV-105,USR-06</textarea>
+        <label for="tickets">Current tickets <span>CSV</span></label>
+        <textarea id="tickets" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">ticketId,deviceId,ownerId
+T-201,DEV-101,USR-01
+T-202,DEV-102,USR-09
+T-203,DEV-103,USR-03
+T-204,DEV-105,USR-06
+T-205,DEV-106,USR-07</textarea>
+        <button class="primary" type="submit" id="run">Compare snapshots <span aria-hidden="true">→</span></button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section class="panel review" aria-labelledby="results-title">
+      <div class="title">
+        <h2 id="results-title">Review queue</h2>
+        <button id="export" class="link" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/></svg>
+          Export results
+        </button>
+      </div>
+      <p class="hint" id="status" role="status">Reading sample…</p>
+      <div id="report" hidden>
+        <div class="counts">
+          <div><b id="total">–</b>Devices</div>
+          <div><b id="matched">–</b>Matched</div>
+          <div><b id="flagged">–</b>Flagged</div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter results">
+          <button data-filter="all" aria-pressed="true">All devices</button>
+          <button data-filter="flagged" aria-pressed="false">Flagged</button>
+          <button data-filter="matched" aria-pressed="false">Matched</button>
+        </div>
+        <div class="cols labels" aria-hidden="true"><span>Device ID</span><span>Inventory</span><span>Ticket owner</span><span>Result</span></div>
+        <div id="rows"></div>
+      </div>
+      <p class="tip"><strong>Try a correction.</strong> In the sample tickets, change the owner on T-202 to USR-02 and rerun. One fewer device should need review.</p>
+    </section>
+  </div>
+  <footer>AI-assisted portfolio prototype &nbsp;·&nbsp; Synthetic data only &nbsp;·&nbsp; No changes are written to source systems.</footer>
+</main>
+</body>
+</html>
