@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DeviceLedger.Web/DeviceLedger.Web.csproj" />
+  <Project Path="tests/DeviceLedger.Checks/DeviceLedger.Checks.csproj" />
+</Solution>
